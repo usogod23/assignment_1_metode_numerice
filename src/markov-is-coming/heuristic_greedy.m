@@ -7,4 +7,4 @@ function [path] = heuristic_greedy (start_position, probabilities, Adj)
   
   % TODO: heuristic_greedy implementation
 
-endfunction
+end

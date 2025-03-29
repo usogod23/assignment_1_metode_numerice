@@ -5,4 +5,4 @@ function [Adj] = get_adjacency_matrix (Labyrinth)
   
   % TODO: get_adjacency_matrix implementation
   
-endfunction
+end

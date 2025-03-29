@@ -6,4 +6,4 @@ function [Labyrinth] = parse_labyrinth(file_path)
   
   % TODO: parse_labyrinth implementation
 
-endfunction
+end

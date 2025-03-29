@@ -5,4 +5,4 @@ function [matrix] = initialize_weights(L_prev, L_next)
   % matrix -> the matrix with random values
   
   % TODO: initialize_weights implementation
-endfunction
+end

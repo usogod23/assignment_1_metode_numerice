@@ -26,4 +26,4 @@ function [J, grad] = cost_function(params, X, y, lambda, ...
   
   % TODO5: Final J and grad
 
-endfunction
+end

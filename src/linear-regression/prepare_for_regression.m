@@ -4,4 +4,4 @@ function [FeatureMatrix] = prepare_for_regression(InitialMatrix)
   % FeatureMatrix -> the matrix with all training examples
   
   % TODO: prepare_for_regression implementation
-endfunction
+end

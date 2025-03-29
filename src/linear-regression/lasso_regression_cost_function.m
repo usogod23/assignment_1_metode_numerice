@@ -8,4 +8,4 @@ function [Error] = lasso_regression_cost_function(Theta, Y, FeatureMatrix, lambd
   % Error -> the error of the regularized cost function
 
   % TODO: lasso_regression_cost_function implementation
-endfunction
+end

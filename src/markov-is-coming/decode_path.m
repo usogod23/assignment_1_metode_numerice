@@ -10,4 +10,4 @@ function [decoded_path] = decode_path (path, lines, cols)
 
   % TODO: decode_path implementation
 
-endfunction
+end

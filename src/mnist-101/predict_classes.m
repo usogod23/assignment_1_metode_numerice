@@ -10,4 +10,4 @@ function [classes] = predict_classes(X, weights, ...
   
   % TODO: predict_classes implementation
 
-endfunction
+end

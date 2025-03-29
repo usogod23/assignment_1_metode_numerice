@@ -6,4 +6,4 @@ function [G, c] = get_Jacobi_parameters (Link)
 	
   % TODO: get_Jacobi_parameters
 
-endfunction
+end

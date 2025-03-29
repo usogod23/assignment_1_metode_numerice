@@ -5,4 +5,4 @@ function [Link] = get_link_matrix (Labyrinth)
   
   % TODO: get_link_matrix implementation
   
-endfunction
+end

@@ -11,4 +11,4 @@ function [X_train, y_train, X_test, y_test] = split_dataset(X, y, percent)
   %           -> X_test will have the other 150 examples
 
   % TODO: split_dataset implementation
-endfunction
+end

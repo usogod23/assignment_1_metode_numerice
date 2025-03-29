@@ -11,4 +11,4 @@ function [x, err, steps] = perform_iterative (G, c, x0, tol, max_steps)
 
    % TODO: perform_iterative implementation
    
-endfunction
+end
