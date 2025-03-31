@@ -1,9 +1,13 @@
-# Perfect assignment
+# Running the checker
 
-Write a program that given a number as input argument prints the corespondig number of 1s on standard output.
+## Through Docker
 
-E.g:
-```bash
-$> ./binary 3
-1 1 1
-```
+Use `./local.sh checker` to build the image and run the checker. This will take
+some time (~700 secons). In order to build the image and get output, you can
+do `./local.sh docker build` and then run the checker with `./local.sh checker`.
+
+This is the environment used to automatically check your code.
+
+## Manually
+
+Go to the `checker` directory and run the `./checker.sh` script.
