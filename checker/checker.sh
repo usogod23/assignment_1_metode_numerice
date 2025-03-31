@@ -16,7 +16,7 @@ run()
 	if [ -z "$final_score" ]; then
 		grade=0;
 	else
-		grade=$(echo $final_score | cut -d' ' -f3 | cut -d'.' -f1);
+		grade=$(echo $final_score | cut -d' ' -f3 | cut -d'.' -f1 | cut -d'p' -f1);
 	fi
 
 	echo "Total: $grade/100";
