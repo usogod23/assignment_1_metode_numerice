@@ -268,7 +268,7 @@
                 },
                 {
                     "name": "test_split1",
-                    "test-score": 1,
+                    "test-score": 2,
                     "test-type": "approx",
                     "max-error": 1e-10
                 },
@@ -292,7 +292,7 @@
                 },
                 {
                     "name": "test_initialize3",
-                    "test-score": 2,
+                    "test-score": 3,
                     "test-type": "approx",
                     "max-error": 0.26
                 },
@@ -310,19 +310,19 @@
                 },
                 {
                     "name": "test_cost3",
-                    "test-score": 2,
+                    "test-score": 3,
                     "test-type": "approx",
                     "max-error": 1e-5
                 },
                 {
                     "name": "test_predict1",
-                    "test-score": 1,
+                    "test-score": 10,
                     "test-type": "approx",
                     "max-error": 0.3
                 },
                 {
                     "name": "test_predict2",
-                    "test-score": 2,
+                    "test-score": 10,
                     "test-type": "approx",
                     "max-error": 0.3
                 }
