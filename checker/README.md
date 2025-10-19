@@ -1,89 +1,110 @@
-# Numerical Methods - First Homework Checker
 
-This repository contains the current Numerical Methods checker. The project is
-intended to be easily modifiable to any user's needs.
+***README***
 
-Please refer to this README in order to fully understand how to use it.
+TASK 1 – MARKOV IS COMING
 
-## License
+*funcția parse_labyrinth:*
 
-This project was written by **Valentin-Ioan Vintilă** and it is provided under
-the MIT License. For more info about the author, check out his
-[personal website](https://v-vintila.com/).
+* Deschidem fișierul şi citim de pe prima linie dimensiunile matricei, pe care le stocăm.
+* Apoi, citim linie cu linie şi introducem fiecare rând în matrice.
 
-In order to legally use the checker, don't forget to include a copy of the
-license that comes with.
+*funcția get_adjacency_matrix:*
 
-## Usage
+* Iterăm prin celulele labirintului şi, folosind operaţia bit‑wise AND, stabilim unde există legături între noduri.
+* Marcăm aceste legături cu 1 în matricea de adiacenţă.
 
-In order to run the checker, all you have to do is run `./checker.py` from your
-favorite bash terminal. If you only want to run a specific task, you can do so
-by calling `./checker.py X`, where `X` is the task's number (for example,
-`./checker.py 2` will only run the checker for the second task).
+*funcția get_link_matrix:*
 
-## Internal settings
+* Apelăm get_adjacency_matrix pentru a obţine matricea de adiacenţă.
+* Pentru fiecare rând, numărăm elementele egale cu 1 şi apoi împărţim fiecare element al rândului la numărul de legături găsite.
 
-The checker is written entirely in Python 3 and it was tailor-made to be easily
-customizable. Most settings can be changed in a separate JSON file. However,
-a few are left out in the `checker.py` file:
+*funcția get_Jacobi_parameters:*
 
-- `CHECKER_FOLDER` - This is a constant that tells the checker where are its
-  *insides*. All the content required by the checker shall be provided in this
-  folder. By default, this value is set to `checker`.
-- `JSON_CONFIG_PATH` - This is the path to the JSON file that contains most
-  settings. By default, this value is set to `{CHECKER_FOLDER}/config.json`.
-- `DEFAULT_TEST_TIMEOUT` - This constant represents the number of seconds that
-  each test should be run for. By default, this value is set to `2`.
+* Separăm matricea de legături în submatricele G şi c conform cerinţei, pentru a le folosi în algoritmul Jacobi.
 
-## JSON File
+*funcția perform_iterative:*
 
-The bread and butter of the checker is the JSON file (see `JSON_CONFIG_PATH`).
-This file will contain the structure of the provided tests.
+* Aplicăm algoritmul Jacobi pentru a rezolva sistemul liniar şi a obţine soluţia.
 
-The config should contain a list of test groups (called `test-groups`) - these
-were designed in order to store the tests for different tasks.
+*funcția heuristic_greedy:*
 
-Each test group should have a name (`name`), a folder name that will contain
-ref files and more (`folder`), a required file that is provided by the students
-(`expected-file`) and a list of individual tests (`tests`).
+* Conform pseudocodului din documentaţie, iterăm până ajungem în starea „win”.
+* Din poziţia curentă, găsim vecinii celulei şi alegem pe rând pe cel cu cea mai mare probabilitate de câştig, adăugându‑l în vectorul soluţie.
 
-Each test has a name (`name`) - **please use the convention bellow** -, a
-maximum score (`test-score`) and a test type (`test-type`). The last parameter
-can be:
+*funcția decode_path:*
 
-- `"exact"` - This means that the values are probed exactly as they are. This is
-  a great way to test integers, for example.
-- `"approx"` - This means that the values can be similar, but they don't have to
-  be the same. For this mode, **please provide the** `max-error` **field**!
+* Având formula de indexare liniară într‑un labirint, determinăm coordonatele fiecărui element din vectorul soluţie:
 
-Tests should be named using the following convention: the first test should be
-called `test-01`, the second test should be `test-02` and so on. The example
-provided with this repository **breaks** this convention for convenience.
+  * Linia: `row = floor((j – 1)/cols) + 1`
+  * Coloana: `col = mod((j – 1), cols) + 1`
+* Aceasta ne permite navigarea într‑o matrice bidimensională folosind un index liniar.
 
-## File structure
+---
 
-Each test group is expected to have a folder with the following path:
-`{CHECKER_FOLDER}/folder`, where the value for `folder` is provided in the JSON
-file.
+TASK 2 – LINEAR REGRESSION
 
-Each test inside a test group is expected to have its own folder in:
-`{CHECKER_FOLDER}/test-group-folder/test-folder`. The value for `test-folder` is
-set by the test's name provided in the JSON file.
+*funcția parse_data_set_file:*
 
-Each test should contain at least the following two files:
+* Deschidem fişierul şi spargem în cuvinte prima linie pentru a determina dimensiunile matricei.
+* Într‑un loop, citim fiecare linie, o spargem în cuvinte şi, dacă un element este numeric, îl convertim la număr; altfel îl păstrăm ca text.
 
-- `run_test.m` - This file should be runnable (meaning it should contain a valid
-  Octave function called `run_test()`). The file is expected to create an output
-  file called `out` inside the same folder.
-- `ref` - This file shouldn't change. This file will be compared to the `out`
-  file generated using the `run_test()` function.
+*funcția prepare_for_regression:*
 
-As an example, please refer to the files provided in this repository.
+* Iterăm prin toată matricea şi:
 
-## Output
+  * Dacă valoarea este numerică, o păstrăm.
+  * Dacă este `yes`, punem 1; dacă este `no`, punem 0.
+  * Pentru celelalte stringuri, aplicăm transformările specificate în documentaţie.
 
-The checker will create various forms of output to aid the students solve any
-issues encountered throughout. The console will tell the user the score for each
-test individually, alongside an error if it shall be necessary.
+*funcția linear_regression_function:*
 
-Error messages in case of TLE / WA are provided as well.
+* Folosind vectorizări, aplicăm formula matricială pentru regresie liniară prezentată în temă.
+
+*funcția parse_csv_file:*
+
+* Deschidem fişierul şi, cu ajutorul unui contor de linii, parcurgem fiecare linie până la final.
+* Spargem fiecare linie la virgule şi aplicăm aceeaşi logică ca în `parse_data_set_file`.
+
+*funcția gradient_descent:*
+
+* Aplicăm formula de gradient descent din documentaţie.
+* La final, setam primul element al vectorului θ să fie 0.
+
+*funcția normal_equation:*
+
+* Verificăm dacă matricea A este pozitiv‑definita
+* Urmăm pseudocodul din documentaţie.
+* La final, setăm din nou primul element din θ la 0.
+
+*funcțiile ridge_regression și lasso_regression:*
+
+* Aplicăm formulele din document, folosind vectorizări pentru eficientizare.
+
+---
+
+TASK 3 – MNIST
+
+*funcția load_dataset:*
+
+* Folosind `load`, extragem matricele necesare rezolvării.
+
+funcția split_dataset:*
+
+* Permutăm aleator matricele extrase, apoi calculăm procentul pentru seturile de antrenare şi test.
+* Umplem noile matrici folosind loop‑uri.
+
+*funcția initialize_weights:*
+
+* Implementăm formula prezentată în temă.
+
+*funcția cost:*
+
+* Remodelăm θ1 şi θ2 cu `reshape`, apoi calculăm activările cu forward propagation conform temei.
+* Pentru vectorul de etichete y, aplicăm trasnformarea in matrice binara (sursă: https://www.geeksforgeeks.org/ml-one-hot-encoding/).
+* Apoi, folosind vectorizări, calculăm  J.
+* Implementăm backpropagation pentru a obţine Theta1_grad şi Theta2_grad, apoi concatenăm într‑un vector-coloană `grad`.
+
+*funcția predict_classes:*
+
+* Remodelăm din nou θ1 şi θ2, aplicăm forward propagation şi apoi, pentru fiecare rând, găsim valoarea maximă şi indexul acesteia (clasa prezisă).
+

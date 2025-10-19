@@ -2,3 +2,23 @@ out
 stdout
 stderr
 output.mat
+
+# === Fișiere temporare Octave / MATLAB ===
+*.mat
+*.asv
+*.mex*
+*.workspace
+octave-workspace
+
+
+# === Fișiere rezultate / arhive ===
+*.zip
+*.out
+*.csv
+
+# === Checker temporar ===
+checker/Example.csv
+checker/checker.out
+checker/linear-regression/
+checker/markov-is-coming/
+checker/mnist-101/
